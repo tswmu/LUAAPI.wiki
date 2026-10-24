@@ -68,5 +68,7 @@ local rate = tonumber(ini["Reward"]["Rate"]) or 1
 | `LoadScript("Includes\\ABC\\Config.lua")` | Runs a Lua file every time it is called. |
 | `File.Exists(path)` | `true` / `false`. |
 
+INI values can also be read and written one by one with `Config.ReadNumber`, `Config.ReadString` and `Config.SaveString` ([Function reference](LuaAPI-Functions#config-ini)).
+
 ---
 Next: [Database](LuaAPI-Database)

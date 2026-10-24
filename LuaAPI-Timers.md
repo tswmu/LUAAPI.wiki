@@ -23,6 +23,11 @@ Unit: seconds. Creating a timer with an existing name replaces the old one. An e
 | `Timer.Remove(name)` | Removes the timer. |
 | `Timer.Exists(name)` | `true` if the timer still exists. |
 | `Timer.GetRemaining(name)` | Seconds left. |
+| `Timer.Stop(name)` | Pauses the timer (it keeps its remaining time). |
+| `Timer.Start(name)` | Resumes a paused timer. |
+| `Timer.IsActive(name)` | `true` if the timer exists and is not paused. |
+
+Daily / weekly events from an XML schedule: see [Scheduler](LuaAPI-Library#scheduler).
 
 ```lua
 -- 10 second countdown

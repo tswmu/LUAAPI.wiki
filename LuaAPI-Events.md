@@ -20,6 +20,8 @@ Write your code inside the functions below (`System\Callbacks.lua`, `CallbacksDB
 | `onTimerProcessHour()` | When a new hour starts. |
 | `onTimerProcessDayChange()` | When a new day starts (00:00). |
 
+47 more events (items, shops, trade, teleport, monsters, PvP, skills ...) are listed on the [Game events](LuaAPI-Game-Events) page.
+
 ```lua
 function onPlayerLogin(aIndex)
     BridgeFunction_OnCharacterEntry(aIndex)   -- keep this line first (attached modules)
