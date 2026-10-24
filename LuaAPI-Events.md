@@ -30,20 +30,21 @@ end
 
 ## Script chat commands
 
-File `Data\Commands\LuaCommands.xml`:
+File `Data\Commands\LuaCommands.xml` (ships with this sample command; its handler is `Includes\CmdCommands\Commands.lua`):
 
 ```xml
 <CommandList>
-    <CommandSystem Type="16">
-        <Command ID="2000" name="myitems" Authority="0"/>
-    </CommandSystem>
+	<CommandSystem Type="16" Description="Custom Lua Comands">
+		<Command ID="2000" name= "test" Description="" Authority="0"/>
+	</CommandSystem>
 </CommandList>
 ```
 
 | Attribute | Meaning |
 |---|---|
 | `ID` | Identifier, passed to the script as `code`. |
-| `name` | What the player types: `/myitems` (or `.myitems`). Not case sensitive. Any language can be used (save the file as UTF-8). |
+| `Description` | Free text for your own notes. Not used by the server. |
+| `name` | What the player types: `/test` (or `.test`). Not case sensitive. Any language can be used (save the file as UTF-8). |
 | `Authority` | 0 = everyone, 2 = GM only (after `.auth`). |
 
 If a command has the same name as a built-in server command, the server command wins.
@@ -51,7 +52,7 @@ If a command has the same name as a built-in server command, the server command 
 Reading the arguments after the command name (positions start at 0):
 
 ```lua
--- /myitems 5 abc  ->  arg = "5 abc"
+-- /test 5 abc  ->  arg = "5 abc"
 Util.ArgNumber(arg, 0)   -- 5
 Util.ArgString(arg, 1)   -- "abc"
 ```
