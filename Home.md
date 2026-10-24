@@ -39,6 +39,8 @@ Lua 5.2 scripts that run inside the TSWMU GameServer: game events, chat commands
 
 ### Pages
 
+**[All functions](LuaAPI-All-Functions)**: every function on one page, one line each, with a link to its example.
+
 Read the pages in order the first time; each page builds on the previous one.
 
 1. [Folder structure and reloading](LuaAPI-Folder-Structure)

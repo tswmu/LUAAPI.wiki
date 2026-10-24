@@ -31,6 +31,37 @@ Pass the function **name** as a string. Attaching the same function twice to one
 
 If you write your own global event function (for example `onItemDrop`) **and** modules attach to the same event, call `BridgeDispatch("onItemDrop", ...)` inside your function so the modules still run, and use its result for check events.
 
+## Module functions
+
+### BridgeFunctionAttach
+
+`BridgeFunctionAttach(eventName, functionName)`
+
+Attaches the global function named `functionName` to a module event (`"OnCharacterEntry"`, `"OnItemDrop"` ...). The first attach of an event creates its global callback and tells the GameServer to start sending that event. Attaching the same function twice is ignored; an unknown event name or a name that is not a string is written to the log.
+
+```lua
+function Welcome_OnLogin(aIndex)
+    Message.Send(aIndex, 1, "Welcome, " .. Player.GetName(aIndex) .. "!")
+end
+
+BridgeFunctionAttach("OnCharacterEntry", "Welcome_OnLogin")
+```
+
+### BridgeDispatch
+
+`BridgeDispatch(event, ...)` → result
+
+Runs the functions attached to `event` (the global event name, for example `"onItemDrop"`) with the given arguments, each one isolated from errors. Result: check events return `1` (allowed) or `0` (blocked); `onCommandManager` / `onAdminCommandManager` return `1` (handled) or `0`; `onDBQueryResult` returns `0` or `1` (run the query again); other events return nothing.
+
+```lua
+function onItemDrop(aIndex, slot, x, y, item)
+    if BridgeDispatch("onItemDrop", aIndex, slot, x, y, item) == 0 then
+        return 0    -- a module blocked the drop
+    end
+    return 1
+end
+```
+
 ## Short function names
 
 Every module can also use these short names. Each one calls the matching function of the reference pages. Differences from the reference functions:

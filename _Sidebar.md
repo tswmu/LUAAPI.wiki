@@ -1,6 +1,7 @@
 **[Home](Home)**
 
 **TSWMU LuaAPI**
+- **[All functions](LuaAPI-All-Functions)**
 - [Folder structure](LuaAPI-Folder-Structure)
 - [Events and chat commands](LuaAPI-Events)
 - [Function reference](LuaAPI-Functions)
